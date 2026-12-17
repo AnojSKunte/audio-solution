@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio Solution beta: start here</title>
+<style>
+  @font-face { font-family: "Instrument Sans"; font-weight: 400; font-display: swap; src: url("fonts/instrument-sans-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Instrument Sans"; font-weight: 500; font-display: swap; src: url("fonts/instrument-sans-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Figtree"; font-weight: 400; font-display: swap; src: url("fonts/figtree-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Figtree"; font-weight: 500; font-display: swap; src: url("fonts/figtree-latin-500-normal.woff2") format("woff2"); }
+  :root {
+    color-scheme: dark;
+    --paper: oklch(13.2% 0.022 258); --paper-2: oklch(16.4% 0.024 258); --paper-3: oklch(19.5% 0.024 258); --bed: oklch(10.5% 0.02 258);
+    --rule: oklch(27% 0.022 258); --ink: oklch(93.5% 0.012 85); --ink-2: oklch(84% 0.014 85); --muted: oklch(72% 0.02 255);
+    --accent: oklch(82% 0.095 68); --focus: oklch(84% 0.11 68);
+    --edge-light: inset 0 1px 0 oklch(100% 0 0 / 0.12);
+    --shadow-panel: 0 1px 0 oklch(0% 0 0 / 0.45), 0 24px 48px -20px oklch(0% 0 0 / 0.65);
+  }
+  * { box-sizing: border-box; }
+  html, body { overflow-x: clip; }
+  body { margin: 0; background: linear-gradient(var(--paper), oklch(9.5% 0.018 258)) fixed; color: var(--ink); font: 16px/1.65 "Figtree", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 720px; margin: 0 auto; padding: 56px 24px 72px; }
+  h1 { margin: 0 0 10px; font: 400 clamp(2.4rem, 5vw, 3.4rem)/1.02 "Instrument Sans", "Segoe UI", system-ui, sans-serif; letter-spacing: -0.035em; }
+  .lead { margin: 0 0 36px; color: var(--ink-2); font-size: 18px; max-width: 52ch; }
+  section { margin: 0 0 18px; padding: 24px 26px; border-radius: 20px; background: linear-gradient(var(--paper-3), var(--paper-2)); box-shadow: var(--edge-light), var(--shadow-panel); }
+  h2 { margin: 0 0 12px; font: 500 20px/1.2 "Instrument Sans", "Segoe UI", system-ui, sans-serif; letter-spacing: -0.015em; }
+  ol, ul { margin: 0; padding-left: 22px; }
+  li { margin: 7px 0; color: var(--ink-2); }
+  li::marker { color: var(--accent); }
+  p { margin: 0 0 10px; color: var(--ink-2); }
+  p:last-child { margin-bottom: 0; }
+  code { font: 14px "Cascadia Mono", Consolas, monospace; background: var(--bed); padding: 2px 7px; border-radius: 6px; overflow-wrap: anywhere; color: var(--ink); }
+  b { font-weight: 500; color: var(--ink); }
+  .note { color: var(--muted); font-size: 15px; }
+  .warn { color: var(--accent); }
+  a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Audio Solution</h1>
+  <p class="lead">Play each app on a different speaker or headphone, at the same time. For example: music on the room speakers, a call on your headphones. Thank you for trying this early version.</p>
+
+  <section>
+    <h2>What you need</h2>
+    <ul>
+      <li>A Windows 10 (version 2004 or later) or Windows 11 PC.</li>
+      <li>At least two outputs: for example the PC's own speakers plus headphones, a Bluetooth speaker or a TV.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Install it</h2>
+    <ol>
+      <li>Right-click the zip file you received and choose <b>Extract All</b>. Put the folder somewhere you keep, for example in <code>Documents</code>. Do not run it from inside the zip.</li>
+      <li>Open the folder and double-click <b>AudioSolution.exe</b>.</li>
+      <li>Windows may say <b>"Windows protected your PC"</b>. This early version is not signed yet, so Windows does not recognise it. Click <b>More info</b>, then <b>Run anyway</b>.</li>
+      <li>The Audio Solution window opens, and a small icon appears near the clock. Closing the window keeps it running there; click the icon to open it again.</li>
+    </ol>
+    <p class="note">If Windows shows no "Run anyway" button (Smart App Control can do that), this version cannot run on your PC. Tell the person who sent it to you; the Microsoft Store version will fix this.</p>
+  </section>
+
+  <section>
+    <h2>Use it</h2>
+    <ul>
+      <li>Each column is an output. Every app making sound is a card in the column where it plays.</li>
+      <li><b>Move an app:</b> drag its card to another column. Or click the card, then <b>Move … here</b> in another column.</li>
+      <li><b>Play an app in two places at once:</b> click its card, then <b>Also play here</b> in another column.</li>
+      <li><b>Volume and mute:</b> each app's are on its card; each output's are at the top of its column.</li>
+      <li><b>Save a setup</b> (like "Gaming" or "Work") to bring back where every app plays in one click. Setups are also in the menu of the icon near the clock.</li>
+      <li>Windows remembers where you moved an app, also after a restart.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Single Chrome tabs (optional)</h2>
+    <p>Chrome plays all its tabs as one app. To send one tab somewhere else, add the small helper that came in the folder <b>Chrome add-on</b>:</p>
+    <ol>
+      <li>In Chrome, open <code>chrome://extensions</code>.</li>
+      <li>Turn on <b>Developer mode</b> (top right).</li>
+      <li>Click <b>Load unpacked</b> and choose the folder <b>Chrome add-on</b> from the Audio Solution folder.</li>
+      <li>Click the puzzle icon in Chrome's toolbar and pin <b>Audio Solution for Chrome</b>.</li>
+      <li>On a tab that plays sound, click the helper and choose an output. The first time, click <b>Show my outputs</b> and allow the microphone: Chrome only shows speaker names after that. Nothing is recorded.</li>
+    </ol>
+    <p class="note">Edge and Brave work the same way (<code>edge://extensions</code>, <code>brave://extensions</code>). Chrome may remind you that a developer add-on is on; you can keep it.</p>
+  </section>
+
+  <section>
+    <h2>Undo everything, or remove it</h2>
+    <ol>
+      <li>Click <b>Put every app back to the default</b> at the bottom of the window (or in the icon's menu). Every open app follows your normal output again, and copies stop.</li>
+      <li>Apps that were closed at that moment keep their place. To reset those too: Windows 11 <b>Settings → System → Sound → Volume mixer → Reset</b>; Windows 10 <b>Settings → System → Sound → App volume and device preferences → Reset</b>.</li>
+      <li>Right-click the icon near the clock and choose <b>Quit</b>, then delete the folder. Its settings are in <code>%LOCALAPPDATA%\AudioSolution</code>; delete that folder too if you like.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Your privacy</h2>
+    <p>Everything stays on your PC. Audio Solution sends nothing anywhere, has no account and no ads. The option "Use from your phone" is off unless you turn it on, and then only works on your own Wi-Fi with a code.</p>
+  </section>
+
+  <section>
+    <h2>Tell us what happened</h2>
+    <p>This is an early version, and your experience decides what gets fixed first. Send the person who gave you this app a message with:</p>
+    <ol>
+      <li>what you tried to do,</li>
+      <li>what happened instead (a screenshot helps),</li>
+      <li>the file <b>log.txt</b>: right-click the icon near the clock, choose <b>Open log folder</b>, and attach it. It lists app, speaker and setup names, and any errors.</li>
+    </ol>
+    <p class="warn">Would you pay for this? How much? That answer helps the most.</p>
+  </section>
+</main>
+</body>
+</html>

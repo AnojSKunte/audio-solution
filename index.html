@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio Solution: every app, its own speaker</title>
+<meta name="description" content="A free Windows app that plays each app on a different speaker or headphone at the same time.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Audio Solution: every app, its own speaker">
+<meta property="og:description" content="Music in the room, the call in your headphones. Free beta for Windows.">
+<meta property="og:image" content="https://anojskunte.github.io/audio-solution/og.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0f1a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>
+  // Motion only when the visitor allows it and scripts run: CSS hides nothing otherwise.
+  document.documentElement.classList.add('js');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion-ok');
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="nav">
+  <div class="container nav__row">
+    <a class="wordmark" href="#top" aria-label="Audio Solution, back to the top">Audio Solution</a>
+    <a class="btn btn--quiet" href="#download">Download</a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero: the head, one sentence, the action, over light drawn as one braided cable -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <canvas class="hero__light" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <h1 id="hero-title" class="hero__title">Every app,<br> its own speaker.</h1>
+      <p class="lead hero__lead">Music in the room, the call in your headphones. Free on Windows.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#download">Download for Windows</a>
+        <a class="btn" href="#split">See it split</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- The problem: one statement that lights up as it is read, then three plain pains -->
+  <section class="problem" id="problem" aria-labelledby="problem-title">
+    <div class="container problem__inner">
+      <h2 id="problem-title" class="problem__statement" data-words>Windows sends every app to the same speaker. The call, the game, the music: one place, one volume.</h2>
+      <ul class="pains">
+        <li class="pain">
+          <h3>Headphones take everything, or nothing.</h3>
+          <p>Plug them in and the music for the room goes with them.</p>
+        </li>
+        <li class="pain">
+          <h3>The call plays out loud.</h3>
+          <p>Everyone in the room hears both sides of it.</p>
+        </li>
+        <li class="pain">
+          <h3>The usual fix is virtual cables.</h3>
+          <p>Mixer apps do it, after an afternoon of setup.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- The one scroll moment: the braid comes apart, one app at a time -->
+  <section class="split" id="split" aria-labelledby="split-title">
+    <div class="split__pin">
+      <div class="container split__grid">
+        <div class="split__copy">
+          <h2 id="split-title" class="visually-hidden">How the sound splits</h2>
+          <ol class="chapters">
+            <li class="chapter" data-step="0">
+              <h3>Today, every app shares one speaker.</h3>
+              <p>Music, the call and the game all come out of the same place.</p>
+            </li>
+            <li class="chapter" data-step="1">
+              <h3>Pull the call into your headphones.</h3>
+              <p>Everything else keeps playing in the room. Nothing else moves.</p>
+            </li>
+            <li class="chapter" data-step="2">
+              <h3>Play the music in two rooms.</h3>
+              <p>The same song on the room speakers and the kitchen speaker, at once.</p>
+            </li>
+            <li class="chapter" data-step="3">
+              <h3>Even one browser tab.</h3>
+              <p>A lecture in your headphones, the rest of the browser in the room.</p>
+            </li>
+            <li class="chapter" data-step="4">
+              <h3>Now you try.</h3>
+              <p>Drag an app onto another speaker, or tap it, then a speaker.</p>
+            </li>
+          </ol>
+          <p class="split__said" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="split__stage" role="group" aria-label="Try it: apps on the left, speakers on the right">
+          <canvas class="split__light" aria-hidden="true"></canvas>
+          <ul class="sources">
+            <li><button type="button" class="source" data-id="music" aria-pressed="false">Music</button></li>
+            <li><button type="button" class="source" data-id="call" aria-pressed="false">Call</button></li>
+            <li><button type="button" class="source" data-id="game" aria-pressed="false">Game</button></li>
+            <li class="source-group"><button type="button" class="source" data-id="browser" aria-pressed="false">Browser</button>
+              <button type="button" class="source source--tab" data-id="tab" aria-pressed="false">Lecture tab</button></li>
+          </ul>
+          <ul class="outputs">
+            <li><button type="button" class="plate" data-id="room"><span class="plate__name">Room speakers</span><span class="plate__slot"><i></i></span></button></li>
+            <li><button type="button" class="plate" data-id="phones"><span class="plate__name">Headphones</span><span class="plate__slot"><i></i></span></button></li>
+            <li><button type="button" class="plate" data-id="kitchen"><span class="plate__name">Kitchen speaker</span><span class="plate__slot"><i></i></span></button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who it is for: pick a person, the light re-routes to their setup -->
+  <section class="people" id="people" aria-labelledby="people-title">
+    <div class="container people__grid">
+      <div class="people__head">
+        <h2 id="people-title" data-reveal>Four setups people use every day.</h2>
+        <div class="people__tabs" role="tablist" aria-label="Who it is for">
+          <button type="button" role="tab" class="person" id="tab-stream" aria-selected="true" aria-controls="people-panel" data-person="stream">Streaming</button>
+          <button type="button" role="tab" class="person" id="tab-game" aria-selected="false" aria-controls="people-panel" data-person="game" tabindex="-1">Gaming</button>
+          <button type="button" role="tab" class="person" id="tab-work" aria-selected="false" aria-controls="people-panel" data-person="work" tabindex="-1">Working from home</button>
+          <button type="button" role="tab" class="person" id="tab-home" aria-selected="false" aria-controls="people-panel" data-person="home" tabindex="-1">Shared home</button>
+        </div>
+        <p class="people__line" id="people-line" aria-live="polite">Viewers hear the game and the music. Your team chat stays in your headset.</p>
+      </div>
+      <div class="people__panel" id="people-panel" role="tabpanel" aria-labelledby="tab-stream">
+        <canvas class="people__light" aria-hidden="true"></canvas>
+        <ul class="p-sources">
+          <li class="p-chip" data-i="0">Game</li>
+          <li class="p-chip" data-i="1">Music</li>
+          <li class="p-chip" data-i="2">Team chat</li>
+        </ul>
+        <ul class="p-outputs">
+          <li class="p-plate" data-i="0"><span class="p-plate__name">Speakers</span><span class="p-plate__note">Captured by the stream</span></li>
+          <li class="p-plate" data-i="1"><span class="p-plate__name">Headset</span><span class="p-plate__note">Only you hear it</span></li>
+          <li class="p-plate" data-i="2"><span class="p-plate__name">TV</span><span class="p-plate__note">Not in use</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why not Windows Settings: an honest side by side -->
+  <section class="compare" aria-labelledby="compare-title">
+    <div class="container">
+      <h2 id="compare-title" class="compare__title" data-reveal>Why not just use Windows Settings?</h2>
+      <p class="lead compare__lead">Windows can move one app at a time, deep in Settings.</p>
+      <table class="compare__table">
+        <thead><tr><th scope="col">What you want</th><th scope="col">Windows Settings</th><th scope="col">Audio Solution</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Choose where an app plays</th><td>One app at a time, in a dropdown</td><td>Every app on one screen, drag and drop</td></tr>
+          <tr><th scope="row">One browser tab somewhere else</th><td>Not possible</td><td>Yes, with the browser add-on</td></tr>
+          <tr><th scope="row">The same app in two places</th><td>Not possible</td><td>Yes, “Also play here”</td></tr>
+          <tr><th scope="row">Switch everything at once</th><td>Not possible</td><td>Saved setups, one click</td></tr>
+          <tr><th scope="row">Change it from your phone</th><td>Not possible</td><td>Yes, on your own Wi-Fi</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Setups as a list of levels on hairlines -->
+  <section class="setups" aria-labelledby="setups-title">
+    <div class="container setups__grid">
+      <div class="setups__head">
+        <h2 id="setups-title" data-reveal>Save it, switch it in one click.</h2>
+        <p class="lead">A setup remembers where every app plays.</p>
+      </div>
+      <ol class="setup-rows">
+        <li class="setup-row">
+          <h3>Gaming</h3>
+          <p>The game on the speakers, the team chat in the headset.</p>
+        </li>
+        <li class="setup-row">
+          <h3>Work</h3>
+          <p>Calls in the headset, music kept low in the room.</p>
+        </li>
+        <li class="setup-row">
+          <h3>Movie night</h3>
+          <p>The film on the TV, everything else stays quiet.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- The offer, under the horizon -->
+  <section class="download" id="download" aria-labelledby="download-title">
+    <canvas class="download__light" aria-hidden="true"></canvas>
+    <div class="container download__inner">
+      <p class="download__price" aria-hidden="true">Free</p>
+      <h2 id="download-title" data-reveal>Free while it’s in beta.</h2>
+      <p class="lead">For Windows 10 (version 2004 or later) and Windows 11. A 200&nbsp;KB download, nothing to install.</p>
+      <div class="download__actions">
+        <a class="btn btn--primary" href="downloads/AudioSolution-0.1-beta.zip" download>Download the beta</a>
+        <a class="btn" href="guide.html">Read the setup guide</a>
+      </div>
+      <p class="download__note">Windows may say it does not recognise the app, because the beta is not signed yet. Choose More info, then Run anyway.</p>
+      <p class="download__note">No account and no ads. Your sound never leaves your PC.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__row">
+    <p class="wordmark">Audio Solution</p>
+    <p class="footer__line">Version 0.1 beta, for Windows.</p>
+    <nav class="footer__links" aria-label="Footer">
+      <a href="downloads/AudioSolution-0.1-beta.zip" download>Download</a>
+      <a href="guide.html">Setup guide</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="vendor/lenis.min.js" defer></script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/SplitText.min.js" defer></script>
+<script src="main.js" defer></script>
+</body>
+</html>
