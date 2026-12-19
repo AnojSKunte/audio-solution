@@ -230,7 +230,7 @@ a.wordmark:focus-visible { outline-offset: 6px; border-radius: var(--radius-part
 }
 
 /* ---- download: the price under the horizon ---- */
-/* Coming next: the new screen, shown as it is */
+/* The new screen, shown as it is */
 .next { padding-block: var(--section-gap); background: var(--color-land); border-top: var(--rule-hair) solid var(--color-rule-2); }
 .next__head { display: grid; gap: var(--space-md); margin-bottom: var(--space-2xl); }
 .next__shot { margin: 0; }
